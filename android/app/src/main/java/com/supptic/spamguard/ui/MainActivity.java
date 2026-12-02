@@ -1,4 +1,4 @@
-package com.supptic.spamguard;
+package com.supptic.spamguard.ui;
 
 import android.os.Bundle;
 
@@ -7,6 +7,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.supptic.spamguard.R;
 
 public class MainActivity extends AppCompatActivity {
 
