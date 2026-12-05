@@ -36,6 +36,10 @@ public class AnalyseRepository {
     public void analyser(String texte, Rappel<ReponseAnalyse> rappel) {
         executer(api.analyser(new RequeteAnalyse(texte)), resultat -> {
             if (resultat.etat == Resultat.Etat.SUCCES) {
+<<<<<<< HEAD
+=======
+                // Nouvelle liste (la plus récente en premier) pour que DiffUtil voie le changement
+>>>>>>> origin/develop
                 List<Analyse> liste = new ArrayList<>(historique.getValue());
                 liste.add(0, new Analyse(texte, resultat.donnees));
                 historique.setValue(liste);
