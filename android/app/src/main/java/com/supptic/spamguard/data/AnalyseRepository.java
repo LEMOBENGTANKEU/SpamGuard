@@ -1,5 +1,9 @@
 package com.supptic.spamguard.data;
 
+<<<<<<< HEAD
+public class AnalyseRepository {
+}
+=======
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
@@ -81,3 +85,4 @@ public class AnalyseRepository {
         }
     }
 }
+>>>>>>> origin/develop

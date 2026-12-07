@@ -1,5 +1,9 @@
 package com.supptic.spamguard.network;
 
+<<<<<<< HEAD
+public interface ApiService {
+}
+=======
 import com.supptic.spamguard.model.InfosModele;
 import com.supptic.spamguard.model.ReponseAnalyse;
 import com.supptic.spamguard.model.RequeteAnalyse;
@@ -17,3 +21,4 @@ public interface ApiService {
     @GET("api/modele")
     Call<InfosModele> infosModele();
 }
+>>>>>>> origin/develop

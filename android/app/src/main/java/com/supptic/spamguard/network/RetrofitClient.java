@@ -8,7 +8,10 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetrofitClient {
 
+<<<<<<< HEAD
+=======
     // Émulateur -> PC hôte. Téléphone réel : "http://192.168.x.x:8000/"
+>>>>>>> origin/develop
     private static final String BASE_URL = "http://10.0.2.2:8000/";
     private static ApiService api;
 

@@ -1,5 +1,9 @@
 package com.supptic.spamguard.viewmodel;
 
+<<<<<<< HEAD
+public class AnalyseViewModel {
+}
+=======
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
@@ -39,3 +43,4 @@ public class AnalyseViewModel extends ViewModel {
         repository.infosModele(infos::setValue);
     }
 }
+>>>>>>> origin/develop

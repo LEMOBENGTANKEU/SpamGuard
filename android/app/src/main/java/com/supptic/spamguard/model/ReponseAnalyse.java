@@ -1,5 +1,9 @@
 package com.supptic.spamguard.model;
 
+<<<<<<< HEAD
+public class ReponseAnalyse {
+}
+=======
 import com.google.gson.annotations.SerializedName;
 
 public class ReponseAnalyse {
@@ -17,3 +21,4 @@ public class ReponseAnalyse {
         return (int) Math.round(p * 100);
     }
 }
+>>>>>>> origin/develop

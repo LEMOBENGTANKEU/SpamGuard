@@ -1,5 +1,9 @@
 package com.supptic.spamguard.data;
 
+<<<<<<< HEAD
+public class Resultat {
+}
+=======
 public class Resultat<T> {
 
     public enum Etat { CHARGEMENT, SUCCES, ERREUR }
@@ -26,3 +30,4 @@ public class Resultat<T> {
         return new Resultat<>(Etat.ERREUR, null, msg);
     }
 }
+>>>>>>> origin/develop
