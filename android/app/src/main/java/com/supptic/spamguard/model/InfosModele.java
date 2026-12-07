@@ -1,9 +1,5 @@
 package com.supptic.spamguard.model;
 
-<<<<<<< HEAD
-public class InfosModele {
-}
-=======
 import com.google.gson.annotations.SerializedName;
 
 public class InfosModele {
@@ -25,4 +21,3 @@ public class InfosModele {
     public int getNbTest() { return nbTest; }
     public String getDateEntrainement() { return dateEntrainement; }
 }
->>>>>>> origin/develop
