@@ -47,7 +47,11 @@ public class MainActivity extends AppCompatActivity {
         // Menu de la barre
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.action_modele) {
+            int id = item.getItemId();
+            if (id == R.id.action_historique) {
+                startActivity(new Intent(this, HistoriqueActivity.class));
+                return true;
+            } else if (id == R.id.action_modele) {
                 startActivity(new Intent(this, ModeleActivity.class));
                 return true;
             }
@@ -58,10 +62,10 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnColler).setOnClickListener(v -> collerDepuisPressePapiers());
 
         // Exemples
-        findViewById(R.id.chipArnaque).setOnClickListener(v ->
-                tilMessage.getEditText().setText(R.string.texte_exemple_arnaque));
-        findViewById(R.id.chipNormal).setOnClickListener(v ->
-                tilMessage.getEditText().setText(R.string.texte_exemple_normal));
+        findViewById(R.id.chipArnaque)
+                .setOnClickListener(v -> tilMessage.getEditText().setText(R.string.texte_exemple_arnaque));
+        findViewById(R.id.chipNormal)
+                .setOnClickListener(v -> tilMessage.getEditText().setText(R.string.texte_exemple_normal));
 
         // ViewModel
         viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
