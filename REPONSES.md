@@ -26,6 +26,4 @@ Pour conserver l'historique après la fermeture de l'application, il faudrait ut
 
 ## Test d'un SMS d'arnaque en français
 
-J'ai testé l'application avec un SMS d'arnaque en français : « Bonjour, votre colis est retenu. Payez les frais de livraison sur le lien suivant : http://... ». J'ai relevé le verdict, la confiance du modèle et son comportement après l'analyse.
-
-Comme le modèle SpamGuard a été entraîné principalement sur les SMS du dataset SMS Spam Collection, écrit en anglais, ses prédictions sur les SMS français peuvent être moins fiables. Ce test permet donc de vérifier la limite du modèle : un SMS frauduleux en français peut être reconnu comme une arnaque, ou à l'inverse être considéré comme fiable. Le résultat obtenu ne doit pas être interprété comme une garantie absolue de sécurité.
+Le test est concluant ca le dataseta ete traduuit en francais dans le repot
