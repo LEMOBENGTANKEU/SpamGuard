@@ -7,6 +7,7 @@ import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -19,11 +20,16 @@ import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputLayout;
 import com.supptic.spamguard.R;
+import com.supptic.spamguard.data.Resultat;
+import com.supptic.spamguard.model.EtatServeur;
 import com.supptic.spamguard.model.ReponseAnalyse;
+import com.supptic.spamguard.network.RetrofitClient;
 import com.supptic.spamguard.viewmodel.AnalyseViewModel;
 
 public class MainActivity extends AppCompatActivity {
@@ -33,6 +39,8 @@ public class MainActivity extends AppCompatActivity {
     private MaterialButton btnAnalyser;
     private LinearProgressIndicator progress;
     private MaterialCardView cardResultat;
+    private Chip chipServeur;
+    private TextView tvTempsReponse;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,32 +51,20 @@ public class MainActivity extends AppCompatActivity {
         btnAnalyser = findViewById(R.id.btnAnalyser);
         progress = findViewById(R.id.progress);
         cardResultat = findViewById(R.id.cardResultat);
-
-        // Menu de la barre
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setOnMenuItemClickListener(item -> {
-            int id = item.getItemId();
-            if (id == R.id.action_historique) {
-                startActivity(new Intent(this, HistoriqueActivity.class));
-                return true;
-            } else if (id == R.id.action_modele) {
-                startActivity(new Intent(this, ModeleActivity.class));
-                return true;
-            }
-            return false;
-        });
-
-        // Bouton Coller
-        findViewById(R.id.btnColler).setOnClickListener(v -> collerDepuisPressePapiers());
-
-        // Exemples
-        findViewById(R.id.chipArnaque)
-                .setOnClickListener(v -> tilMessage.getEditText().setText(R.string.texte_exemple_arnaque));
-        findViewById(R.id.chipNormal)
-                .setOnClickListener(v -> tilMessage.getEditText().setText(R.string.texte_exemple_normal));
+        chipServeur = findViewById(R.id.chipServeur);
+        tvTempsReponse = findViewById(R.id.tvTempsReponse);
 
         // ViewModel
         viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
+
+        // État du serveur (Chip)
+        if (chipServeur != null) {
+            chipServeur.setOnClickListener(v -> viewModel.verifierEtatServeur());
+            viewModel.getEtatServeur().observe(this, this::afficherEtatServeur);
+            viewModel.verifierEtatServeur(); // Vérification au lancement
+        }
+
+        // Observation de l'analyse
         viewModel.getAnalyse().observe(this, resultat -> {
             switch (resultat.etat) {
                 case CHARGEMENT:
@@ -89,6 +85,32 @@ public class MainActivity extends AppCompatActivity {
                     break;
             }
         });
+
+        // Menu de la barre
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setOnMenuItemClickListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.action_historique) {
+                startActivity(new Intent(this, HistoriqueActivity.class));
+                return true;
+            } else if (id == R.id.action_modele) {
+                startActivity(new Intent(this, ModeleActivity.class));
+                return true;
+            } else if (id == R.id.action_serveur) {
+                ouvrirDialogueChangementServeur();
+                return true;
+            }
+            return false;
+        });
+
+        // Bouton Coller
+        findViewById(R.id.btnColler).setOnClickListener(v -> collerDepuisPressePapiers());
+
+        // Exemples
+        findViewById(R.id.chipArnaque)
+                .setOnClickListener(v -> tilMessage.getEditText().setText(R.string.texte_exemple_arnaque));
+        findViewById(R.id.chipNormal)
+                .setOnClickListener(v -> tilMessage.getEditText().setText(R.string.texte_exemple_normal));
 
         btnAnalyser.setOnClickListener(v -> lancerAnalyse());
     }
@@ -129,6 +151,12 @@ public class MainActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.tvConseil))
                 .setText(spam ? R.string.conseil_spam : R.string.conseil_fiable);
 
+        // Affichage du temps de réponse (Bonus 1)
+        if (tvTempsReponse != null && r.getDureeMs() > 0) {
+            tvTempsReponse.setText(getString(R.string.temps_reponse_format, r.getDureeMs()));
+            tvTempsReponse.setVisibility(View.VISIBLE);
+        }
+
         // Jauge animée
         LinearProgressIndicator barre = findViewById(R.id.barreConfiance);
         barre.setIndicatorColor(couleur);
@@ -142,6 +170,76 @@ public class MainActivity extends AppCompatActivity {
         cardResultat.animate().alpha(1f).translationY(0f).setDuration(350).start();
         NestedScrollView scroll = findViewById(R.id.scroll);
         scroll.post(() -> scroll.smoothScrollTo(0, cardResultat.getTop()));
+    }
+
+    private void afficherEtatServeur(Resultat<EtatServeur> resultat) {
+        if (chipServeur == null) return;
+
+        if (resultat.etat == Resultat.Etat.CHARGEMENT) {
+            chipServeur.setText(R.string.serveur_verification);
+            chipServeur.setChipBackgroundColorResource(R.color.primary);
+            chipServeur.setTextColor(ContextCompat.getColor(this, R.color.on_primary));
+            chipServeur.setChipIconResource(R.drawable.ic_shield);
+            chipServeur.setChipIconTintResource(R.color.on_primary);
+            return;
+        }
+
+        boolean enLigne = resultat.etat == Resultat.Etat.SUCCES
+                && resultat.donnees != null
+                && "ok".equalsIgnoreCase(resultat.donnees.getStatut());
+
+        chipServeur.setText(enLigne ? R.string.serveur_en_ligne : R.string.serveur_hors_ligne);
+        chipServeur.setChipBackgroundColorResource(enLigne ? R.color.safe : R.color.danger);
+        chipServeur.setTextColor(ContextCompat.getColor(this, R.color.on_primary));
+        chipServeur.setChipIconResource(R.drawable.ic_shield);
+        chipServeur.setChipIconTintResource(R.color.on_primary);
+    }
+
+    private void ouvrirDialogueChangementServeur() {
+        CharSequence[] options = new CharSequence[]{
+                getString(R.string.serveur_option_distant),
+                getString(R.string.serveur_option_local),
+                getString(R.string.serveur_option_custom)
+        };
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_titre_serveur)
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        appliquerNouvelleUrl(RetrofitClient.URL_DISTANTE);
+                    } else if (which == 1) {
+                        appliquerNouvelleUrl(RetrofitClient.URL_LOCAL_EMULATEUR);
+                    } else if (which == 2) {
+                        demanderUrlPersonnalisee();
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void demanderUrlPersonnalisee() {
+        final EditText input = new EditText(this);
+        input.setHint("http://192.168.1.XX:8000/");
+        input.setText(RetrofitClient.getBaseUrl(this));
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.serveur_option_custom)
+                .setView(input)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    String url = input.getText().toString().trim();
+                    if (!url.isEmpty()) {
+                        appliquerNouvelleUrl(url);
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void appliquerNouvelleUrl(String url) {
+        RetrofitClient.setBaseUrl(this, url);
+        Snackbar.make(findViewById(R.id.racine),
+                getString(R.string.serveur_modifie, url), Snackbar.LENGTH_LONG).show();
+        viewModel.verifierEtatServeur(); // Re-tester la connexion avec la nouvelle URL
     }
 
     private void collerDepuisPressePapiers() {

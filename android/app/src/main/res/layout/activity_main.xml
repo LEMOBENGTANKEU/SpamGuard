@@ -74,6 +74,21 @@
                     android:text="@string/accueil_sous_titre"
                     android:textColor="@color/on_primary"
                     android:textSize="15sp" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipServeur"
+                    style="@style/Widget.Material3.Chip.Assist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:text="@string/serveur_verification"
+                    android:textColor="@color/on_primary"
+                    app:chipBackgroundColor="@color/safe"
+                    app:chipIcon="@drawable/ic_shield"
+                    app:chipIconTint="@color/on_primary"
+                    app:chipIconVisible="true" />
             </LinearLayout>
 
             <!-- ===== Carte de saisie (chevauche l'en-tête) ===== -->
@@ -278,6 +293,17 @@
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         tools:text="@string/conseil_spam" />
+
+                    <TextView
+                        android:id="@+id/tvTempsReponse"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="end"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp"
+                        android:textStyle="italic"
+                        tools:text="Réponse en 184 ms" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
