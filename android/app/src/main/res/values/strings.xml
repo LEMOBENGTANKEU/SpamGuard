@@ -16,11 +16,23 @@
     <string name="verdict_spam">Arnaque probable</string>
     <string name="verdict_fiable">Message fiable</string>
     <string name="confiance_format">Confiance du modèle : %d %%</string>
+    <string name="temps_reponse_format">Réponse en %d ms</string>
     <string name="conseil_spam">Ne rappelez pas ce numéro, ne cliquez sur aucun lien et ne communiquez jamais votre code PIN ou Mobile Money.</string>
     <string name="conseil_fiable">Rien de suspect détecté. Restez tout de même prudent si l’on vous demande de l’argent ou un code.</string>
     <string name="note_modele">Modèle entraîné sur des SMS en anglais (SMS Spam Collection, UCI).</string>
     <string name="texte_exemple_arnaque">WINNER!! As a valued network customer you have been selected to receive a 900 prize reward! To claim call 09061701461. Claim code KL341.</string>
     <string name="texte_exemple_normal">Hey, are we still meeting at the library at 5pm? Let me know if you’re running late.</string>
+
+    <!-- Serveur & Bascule -->
+    <string name="serveur_verification">Vérification du serveur…</string>
+    <string name="serveur_en_ligne">Serveur en ligne</string>
+    <string name="serveur_hors_ligne">Serveur indisponible</string>
+    <string name="action_serveur">Changer le serveur (Local / En ligne)</string>
+    <string name="dialog_titre_serveur">Choisir l’URL de l’API</string>
+    <string name="serveur_option_distant">Serveur en ligne (https://spamguard.sikapal.org/)</string>
+    <string name="serveur_option_local">PC Local Émulateur (http://10.0.2.2:8000/)</string>
+    <string name="serveur_option_custom">URL Personnalisée (ex: IP de votre PC)</string>
+    <string name="serveur_modifie">Serveur mis à jour : %s</string>
 
     <!-- Menu -->
     <string name="menu_historique">Historique</string>

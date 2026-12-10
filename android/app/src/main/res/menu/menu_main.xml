@@ -14,5 +14,11 @@
         android:icon="@drawable/ic_info"
         android:title="@string/menu_modele"
         app:iconTint="@color/on_primary"
-        app:showAsAction="always" />
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_serveur"
+        android:icon="@drawable/ic_dataset"
+        android:title="@string/action_serveur"
+        app:showAsAction="never" />
 </menu>

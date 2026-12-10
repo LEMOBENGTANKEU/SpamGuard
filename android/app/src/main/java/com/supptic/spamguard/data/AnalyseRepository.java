@@ -1,11 +1,14 @@
 package com.supptic.spamguard.data;
 
+import android.os.SystemClock;
+
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.google.gson.JsonParser;
 import com.supptic.spamguard.model.Analyse;
+import com.supptic.spamguard.model.EtatServeur;
 import com.supptic.spamguard.model.InfosModele;
 import com.supptic.spamguard.model.ReponseAnalyse;
 import com.supptic.spamguard.model.RequeteAnalyse;
@@ -22,7 +25,6 @@ import retrofit2.Response;
 public class AnalyseRepository {
 
     private static AnalyseRepository instance;
-    private final ApiService api = RetrofitClient.getApi();
     private final MutableLiveData<List<Analyse>> historique =
             new MutableLiveData<>(new ArrayList<>());
 
@@ -31,12 +33,18 @@ public class AnalyseRepository {
         return instance;
     }
 
+    private ApiService getApi() {
+        return RetrofitClient.getApi();
+    }
+
     public LiveData<List<Analyse>> getHistorique() { return historique; }
 
     public void analyser(String texte, Rappel<ReponseAnalyse> rappel) {
-        executer(api.analyser(new RequeteAnalyse(texte)), resultat -> {
-            if (resultat.etat == Resultat.Etat.SUCCES) {
-                // Nouvelle liste (la plus récente en premier) pour que DiffUtil voie le changement
+        long debut = SystemClock.elapsedRealtime();
+        executer(getApi().analyser(new RequeteAnalyse(texte)), resultat -> {
+            long duree = SystemClock.elapsedRealtime() - debut;
+            if (resultat.etat == Resultat.Etat.SUCCES && resultat.donnees != null) {
+                resultat.donnees.setDureeMs(duree);
                 List<Analyse> liste = new ArrayList<>(historique.getValue());
                 liste.add(0, new Analyse(texte, resultat.donnees));
                 historique.setValue(liste);
@@ -46,7 +54,11 @@ public class AnalyseRepository {
     }
 
     public void infosModele(Rappel<InfosModele> rappel) {
-        executer(api.infosModele(), rappel);
+        executer(getApi().infosModele(), rappel);
+    }
+
+    public void verifierEtatServeur(Rappel<EtatServeur> rappel) {
+        executer(getApi().etatServeur(), rappel);
     }
 
     public void viderHistorique() {
@@ -67,7 +79,7 @@ public class AnalyseRepository {
             @Override
             public void onFailure(@NonNull Call<T> call, @NonNull Throwable t) {
                 rappel.surResultat(Resultat.erreur(
-                        "Serveur injoignable. Vérifiez que l'API (uvicorn) est démarrée."));
+                        "Serveur injoignable. Vérifiez que l'API est démarrée."));
             }
         });
     }
